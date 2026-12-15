@@ -7,11 +7,11 @@ toolchain go1.27.4
 require (
 	fyne.io/systray v1.12.2
 	github.com/amnezia-vpn/amneziawg-go/v3 v3.1.20261116
-	github.com/apernet/quic-go v0.61.1-0.20260806010916-184d081eef3e
 	github.com/kbinani/screenshot v0.0.0-20250624051815-089614a94018
 	github.com/makiuchi-d/gozxing v0.1.1
-	github.com/n0madic/go-openvpn v0.0.0-20260924061328-383af88a500a
-	github.com/n0madic/go-openvpn/pkg/netstack v0.0.0-20260924061328-383af88a500a
+	github.com/n0madic/go-openvpn v0.0.0-20261203155249-3c1e5a762a40
+	github.com/n0madic/go-openvpn/pkg/netstack v0.0.0-20261203155249-3c1e5a762a40
+	github.com/quic-go/quic-go v0.65.0
 	github.com/vishvananda/netlink v1.3.1
 	github.com/wailsapp/wails/v2 v2.16.0
 	github.com/xtls/xray-core v1.260327.1-0.20261109052709-676eaf66f8f0
@@ -27,6 +27,7 @@ require (
 
 require (
 	git.sr.ht/~jackmordaunt/go-toast/v2 v2.0.3 // indirect
+	github.com/apernet/quic-go v0.61.1-0.20260806010916-184d081eef3e // indirect
 	github.com/bep/debounce v1.2.1 // indirect
 	github.com/gen2brain/shm v0.1.0 // indirect
 	github.com/ghodss/yaml v1.0.1-0.20220118164431-d8423dcdf344 // indirect

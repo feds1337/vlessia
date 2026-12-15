@@ -13,7 +13,15 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      # A stale Microsoft apt source on hosted runners can return 403 and abort
+      # Playwright's dependency installation before the browser tests start.
+      - run: |
+          for source in /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+            if [ -f "$source" ] && grep -q "packages.microsoft.com" "$source"; then
+              sudo rm "$source"
+            fi
+          done
+          npx playwright install --with-deps chromium
       - run: npm run test:ui
       - uses: actions/upload-artifact@v4
         if: failure()

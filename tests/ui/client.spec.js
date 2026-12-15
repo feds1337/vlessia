@@ -58,6 +58,7 @@ async function boot(page, options = {}) {
   }, { platform: options.platform || 'windows', recovered: !!options.recovered });
   await page.goto('/');
   await expect(page.locator('#power')).toHaveText('Подключить');
+  await expect(page.locator('#welcome-dialog')).toHaveCount(0);
   return errors;
 }
 

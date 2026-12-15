@@ -71,7 +71,6 @@ function esc(s) {
 const bareVersion = (v) => String(v || "").replace(/^v/, "");
 
 // The Telegram bot offered on first run and when there are no servers.
-const BOT_URL = "https://t.me/v4hood_bot";
 
 const isFullTunnel = (s) => !!(s?.wg || s?.ovpn);
 
@@ -154,8 +153,7 @@ function subSummary(sub) {
 function renderServers() {
   const list = $("#server-list");
   if (!state.servers.length) {
-    list.innerHTML = `<div class="empty"><b>${esc(t("servers.empty"))}</b>${esc(t("servers.empty_sub"))}
-      <p class="empty-bot"><button class="text-link" id="bot-link">${esc(t("servers.free_bot"))}</button></p></div>`;
+    list.innerHTML = `<div class="empty"><b>${esc(t("servers.empty"))}</b>${esc(t("servers.empty_sub"))}</div>`;
     return;
   }
   const q = $("#search").value.trim().toLowerCase();
@@ -1235,9 +1233,6 @@ function bind() {
 
   $("#paste-btn").addEventListener("click", () => call("ImportClipboard").then(added).catch(() => {}));
   $("#qr-btn").addEventListener("click", () => call("ScanQR").then((n) => n && added(n)).catch(() => {}));
-  $("#welcome-dialog").addEventListener("close", () => {
-    if ($("#welcome-dialog").returnValue === "bot") api().OpenURL(BOT_URL);
-  });
   $("#add-btn").addEventListener("click", () => showImportDialog());
   $("#add-dialog").addEventListener("close", () => {
     const v = $("#add-dialog").returnValue;
@@ -1262,7 +1257,6 @@ function bind() {
 
   const list = $("#server-list");
   list.addEventListener("click", (e) => {
-    if (e.target.closest("#bot-link")) return api().OpenURL(BOT_URL);
     const row = e.target.closest(".row");
     if (!row) return;
     if (row.dataset.auto) return toggleAuto();
@@ -1519,15 +1513,7 @@ async function init() {
   document.fonts.ready.then(moveTabMark);
   render();
   renderUpdate();
-  welcome();
   if (await api().ConfigRecovered()) toast(t("backup.recovered"), true);
-}
-
-// First run: offer a free VPN from the Telegram bot, once.
-async function welcome() {
-  if (!(await api().WelcomePending())) return;
-  $("#welcome-dialog").showModal();
-  api().WelcomeSeen();
 }
 
 // Wails injects its runtime asynchronously; wait until bindings are ready.
